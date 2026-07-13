@@ -1,0 +1,22 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Business profile photos
+    match /business-photos/{uid}/{allPaths=**} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Campaign images
+    match /campaigns/{uid}/{allPaths=**} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Keep everything else read-only by default
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

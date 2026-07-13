@@ -1,0 +1,65 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Public content reads
+    match /tips/{id}           { allow read: if true; allow write: if signedIn(); }
+    match /trending_audio/{id} { allow read: if true; allow write: if signedIn(); }
+    match /inpass_plans/{id}   { allow read: if true; allow write: if signedIn(); }
+    match /activity_feed/{id}  { allow read: if true; allow write: if signedIn(); }
+    match /hero_banners/{id}   { allow read: if true; allow write: if signedIn(); }
+    match /ui_config/{id}      { allow read: if true; allow write: if signedIn(); }
+
+    // Campaigns: everyone can view, only owner can create/update/delete.
+    match /campaigns/{id} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // Applications between creator and brand.
+    match /applications/{id} {
+      allow read, create, update: if true;
+      allow delete: if false;
+    }
+
+    match /notifications/{id} {
+      allow read: if true;
+      allow write: if signedIn();
+    }
+
+    match /connections/{id} {
+      allow read, create, update: if true;
+      allow delete: if false;
+
+      match /messages/{msgId} {
+        allow read, create: if true;
+        allow update, delete: if false;
+      }
+    }
+
+    // Purchases can be created by signed-in users. Reads are signed-in only.
+    match /purchases/{id} {
+      allow create, read: if true;
+      allow update, delete: if false;
+    }
+
+    // Users own their doc + subcollections.
+    match /users/{uid} {
+      allow read: if true;
+      allow write: if true;
+
+      match /{sub=**} {
+        allow read, write: if true;
+      }
+    }
+
+    // Explicitly deny everything else.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

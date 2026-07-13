@@ -1,0 +1,21 @@
+{
+  "functions": {
+    "source": "functions"
+  },
+  "flutter": {
+    "platforms": {
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "influencer-connecto",
+          "configurations": {
+            "android": "1:521449581628:android:de50cbf5c69055d99e2739",
+            "ios": "1:521449581628:ios:f19f646fc34b599e9e2739",
+            "macos": "1:521449581628:ios:86910eee023be1309e2739",
+            "web": "1:521449581628:web:d69e1a05fe27289f9e2739",
+            "windows": "1:521449581628:web:5850ed4453312dee9e2739"
+          }
+        }
+      }
+    }
+  }
+}
